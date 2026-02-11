@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendário Catequético 2026 - Paisagem</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="estilos-calendario.css" />
+  </head>
+  <body class="flex flex-col md:flex-row min-h-screen">
+    <!-- CONTROLES -->
+    <div
+      id="controls-sidebar"
+      class="w-full md:w-80 bg-white p-6 shadow-xl z-10 flex flex-col gap-6 border-r border-gray-200"
+    >
+      <div>
+        <h2 class="text-xl font-bold text-gray-800 mb-1">Configurações</h2>
+        <p class="text-sm text-gray-500">Paróquia Sr. Bom Jesus dos Aflitos</p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2"
+          >Mês de Exibição</label
+        >
+        <input
+          type="month"
+          id="monthPicker"
+          class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-red-500 outline-none"
+        />
+        <p class="text-xs text-gray-500 mt-1">
+          Selecione Fevereiro/2026 para ver o início.
+        </p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2"
+          >Cor Litúrgica / Tema</label
+        >
+        <div class="flex gap-2">
+          <button
+            onclick="changeColor('#dc2626')"
+            class="w-8 h-8 rounded-full bg-red-600 border-2 border-transparent hover:scale-110 transition"
+            title="Vermelho"
+          ></button>
+          <button
+            onclick="changeColor('#16a34a')"
+            class="w-8 h-8 rounded-full bg-green-600 border-2 border-transparent hover:scale-110 transition"
+            title="Verde"
+          ></button>
+          <button
+            onclick="changeColor('#9333ea')"
+            class="w-8 h-8 rounded-full bg-purple-600 border-2 border-transparent hover:scale-110 transition"
+            title="Roxo"
+          ></button>
+          <button
+            onclick="changeColor('#d97706')"
+            class="w-8 h-8 rounded-full bg-yellow-600 border-2 border-transparent hover:scale-110 transition"
+            title="Dourado"
+          ></button>
+          <button
+            onclick="changeColor('#000000')"
+            class="w-8 h-8 rounded-full bg-black border-2 border-transparent hover:scale-110 transition"
+            title="Preto"
+          ></button>
+        </div>
+      </div>
+
+      <div>
+        <label class="flex items-center gap-2 cursor-pointer mt-2">
+          <input
+            type="checkbox"
+            id="showEventsCheck"
+            class="w-4 h-4 text-red-600 rounded"
+            checked
+            onchange="renderCalendar()"
+          />
+          <span class="text-sm text-gray-700">Mostrar Eventos Paroquiais</span>
+        </label>
+      </div>
+
+      <div class="mt-auto">
+        <button
+          onclick="window.location.href = 'editar.html'"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition shadow-md mb-3"
+        >
+          <span style="font-size: 1.2rem">✏️</span>
+          Editar Configurações
+        </button>
+        <button
+          onclick="window.print()"
+          class="w-full bg-red-700 hover:bg-red-800 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition shadow-md"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+            />
+          </svg>
+          Imprimir Mês Atual
+        </button>
+        <a
+          href="index.html"
+          class="block text-center mt-3 text-sm text-gray-600 hover:text-gray-800 underline"
+          >← Voltar ao início</a
+        >
+      </div>
+    </div>
+
+    <!-- ÁREA DE VISUALIZAÇÃO -->
+    <div
+      class="flex-grow overflow-auto bg-gray-200 p-4 md:p-8 flex justify-center items-start"
+    >
+      <div class="paper-a4" id="paper">
+        <div class="parish-header">
+          <div class="parish-name" id="parishNameDisplay">
+            Paróquia SENHOR BOM JESUS DOS AFLITOS
+          </div>
+          <div class="calendar-title" id="calendarTitleDisplay">
+            Calendário Catequético 2026
+          </div>
+        </div>
+
+        <!-- Layout Principal: Linha com 2 Colunas -->
+        <div class="content-row">
+          <!-- Coluna Esquerda: Calendário -->
+          <div class="left-column">
+            <div class="month-display">
+              <span class="current-month" id="displayMonth">FEVEREIRO</span>
+              <span class="current-year" id="displayYear">2026</span>
+            </div>
+
+            <div class="cal-grid" id="calendarGrid">
+              <!-- Javascript vai preencher aqui -->
+            </div>
+
+            <!-- Bloco de Avisos (agora embaixo do calendário) -->
+            <div class="sidebar-section" style="margin-top: 4mm">
+              <div class="sidebar-title" style="font-size: 0.7rem">
+                Avisos / Anotações
+              </div>
+              <div class="notes-lines-container" style="gap: 3mm">
+                <div class="sidebar-note-line"></div>
+                <div class="sidebar-note-line"></div>
+                <div class="sidebar-note-line"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Tema e Eventos do Mês -->
+          <div class="right-column" id="rightColumn">
+            <!-- Bloco de Temas -->
+            <div class="sidebar-section">
+              <div class="sidebar-title">Tema do Mês</div>
+              <div class="monthly-theme-box">
+                <div id="monthlyThemeContent" class="monthly-theme-text"></div>
+              </div>
+            </div>
+
+            <!-- Lista de Eventos (será preenchida pelo JavaScript) -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="dados-padrao.js"></script>
+    <script>
+      // CARREGAR CONFIGURAÇÕES PERSONALIZADAS DO LOCALSTORAGE
+      function loadCustomConfig() {
+        const saved = localStorage.getItem("calendarioConfig");
+        if (saved) {
+          try {
+            return JSON.parse(saved);
+          } catch (e) {
+            console.error("Erro ao carregar configurações:", e);
+            return null;
+          }
+        }
+        return null;
+      }
+
+      // Carregar configuração personalizada
+      const customConfig = loadCustomConfig();
+
+      // Atualizar títulos se houver customização
+      if (customConfig) {
+        if (customConfig.title) {
+          document.getElementById("calendarTitleDisplay").textContent =
+            customConfig.title;
+        }
+        if (customConfig.parish) {
+          document.getElementById("parishNameDisplay").textContent =
+            customConfig.parish;
+        }
+      }
+
+      // Dados padrão agora vêm do arquivo dados-padrao.js
+      const defaultParishEvents = getDefaultParishEvents();
+
+      // Processar eventos personalizados do localStorage
+      function parseCustomEvents() {
+        if (!customConfig || !customConfig.events) return {};
+
+        const parsed = {};
+        for (let month = 2; month <= 12; month++) {
+          const monthEvents = customConfig.events[month];
+          if (monthEvents && monthEvents.trim()) {
+            const lines = monthEvents.split("\n");
+            lines.forEach((line) => {
+              line = line.trim();
+              if (line && line.includes(":")) {
+                const parts = line.split(":");
+                const date = parts[0].trim();
+                const event = parts.slice(1).join(":").trim();
+                if (date && event) {
+                  parsed[date] = event;
+                }
+              }
+            });
+          }
+        }
+        return parsed;
+      }
+
+      // Usar eventos customizados se existirem, senão usar padrão
+      const customEvents = parseCustomEvents();
+      const parishEvents =
+        Object.keys(customEvents).length > 0
+          ? customEvents
+          : defaultParishEvents;
+
+      const grid = document.getElementById("calendarGrid");
+      const leftColumn = document.querySelector(".left-column");
+      const rightColumn = document.getElementById("rightColumn");
+      const displayMonth = document.getElementById("displayMonth");
+      const displayYear = document.getElementById("displayYear");
+      const picker = document.getElementById("monthPicker");
+      const themeContent = document.getElementById("monthlyThemeContent");
+      const showEventsCheck = document.getElementById("showEventsCheck");
+
+      // Inicializa em Fevereiro de 2026 conforme solicitado
+      picker.value = "2026-02";
+
+      const weekDays = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+
+      function changeColor(color) {
+        document.documentElement.style.setProperty("--primary-color", color);
+      }
+
+      function renderCalendar() {
+        grid.innerHTML = "";
+
+        // Limpar lista de eventos anterior se existir
+        const oldEventsList = rightColumn.querySelector(".month-events-list");
+        if (oldEventsList) {
+          oldEventsList.remove();
+        }
+
+        const [year, month] = picker.value.split("-").map(Number); // Month is 1-12 here
+        const date = new Date(year, month - 1); // JS Month is 0-11
+
+        // Textos
+        displayMonth.textContent = date.toLocaleDateString("pt-BR", {
+          month: "long",
+        });
+        displayYear.textContent = year;
+
+        // Tema do Mês - usar tema personalizado se existir
+        let theme = monthlyThemes[month] || "Sem tema específico.";
+        if (customConfig && customConfig.themes && customConfig.themes[month]) {
+          theme = customConfig.themes[month];
+        }
+        themeContent.innerHTML = theme;
+
+        // Cabeçalho da Grade
+        weekDays.forEach((day) => {
+          const header = document.createElement("div");
+          header.className = "cal-day-header";
+          header.textContent = day;
+          grid.appendChild(header);
+        });
+
+        // Lógica de Dias
+        const firstDayIndex = new Date(year, month - 1, 1).getDay();
+        const lastDay = new Date(year, month, 0).getDate();
+
+        // Vazios
+        for (let i = 0; i < firstDayIndex; i++) {
+          const empty = document.createElement("div");
+          empty.className = "cal-cell empty";
+          grid.appendChild(empty);
+        }
+
+        // Dias
+        for (let i = 1; i <= lastDay; i++) {
+          const cell = document.createElement("div");
+          cell.className = "cal-cell";
+
+          // Número do dia
+          const num = document.createElement("div");
+          num.className = "day-num";
+
+          const dateKey = `${year}-${String(month).padStart(2, "0")}-${String(i).padStart(2, "0")}`;
+          const hasEvent = showEventsCheck.checked && parishEvents[dateKey];
+
+          // Adicionar classe has-event para fundo colorido
+          if (hasEvent) {
+            cell.classList.add("has-event");
+          }
+
+          const dayNumber = document.createTextNode(i);
+          num.appendChild(dayNumber);
+
+          // Cor domingo
+          const currentDayObj = new Date(year, month - 1, i);
+          if (currentDayObj.getDay() === 0) {
+            num.style.color = "var(--primary-color)";
+          }
+          cell.appendChild(num);
+
+          grid.appendChild(cell);
+        }
+
+        // Preencher final da grade para manter consistencia
+        const totalCells = firstDayIndex + lastDay;
+        const remainingCells =
+          35 - totalCells > 0 ? 35 - totalCells : 42 - totalCells;
+
+        if (remainingCells > 0 && remainingCells < 7) {
+          for (let i = 0; i < remainingCells; i++) {
+            const empty = document.createElement("div");
+            empty.className = "cal-cell empty";
+            grid.appendChild(empty);
+          }
+        }
+
+        // LISTA DE EVENTOS DO MÊS (embaixo do calendário)
+        if (showEventsCheck.checked) {
+          const eventsList = document.createElement("div");
+          eventsList.className = "month-events-list";
+
+          const eventsTitle = document.createElement("div");
+          eventsTitle.className = "month-events-title";
+          eventsTitle.textContent = "EVENTOS DO MÊS";
+          eventsList.appendChild(eventsTitle);
+
+          // Coletar e ordenar eventos por dia
+          const sortedDays = [];
+          for (let i = 1; i <= lastDay; i++) {
+            const dateKey = `${year}-${String(month).padStart(2, "0")}-${String(i).padStart(2, "0")}`;
+            if (parishEvents[dateKey]) {
+              sortedDays.push({
+                day: i,
+                dateKey: dateKey,
+                events: parishEvents[dateKey],
+              });
+            }
+          }
+
+          // Renderizar eventos
+          sortedDays.forEach(({ day, events }) => {
+            const dayGroup = document.createElement("div");
+            dayGroup.className = "event-day-group";
+
+            const dayHeader = document.createElement("div");
+            dayHeader.className = "event-day-header";
+            dayHeader.textContent = `Dia ${String(day).padStart(2, "0")}`;
+            dayGroup.appendChild(dayHeader);
+
+            // Separar por "|"
+            const subEvents = events
+              .split("|")
+              .map((e) => e.trim())
+              .filter((e) => e);
+
+            const hasTimePattern = (text) => {
+              return (
+                /^\d{1,2}h\d{0,2}/.test(text) || /^\d{1,2}:\d{2}/.test(text)
+              );
+            };
+
+            subEvents.forEach((subEvt, index) => {
+              const hasTime = hasTimePattern(subEvt);
+
+              if (index === 0 && !hasTime) {
+                // Macroevento
+                const title = document.createElement("div");
+                title.className = "event-day-title";
+                title.textContent = subEvt;
+                dayGroup.appendChild(title);
+              } else if (hasTime) {
+                // Microevento com horário
+                const detail = document.createElement("div");
+                detail.className = "event-day-detail";
+                detail.textContent = subEvt;
+                dayGroup.appendChild(detail);
+              } else {
+                // Complemento
+                const complement = document.createElement("div");
+                complement.className = "event-day-complement";
+                complement.textContent = subEvt;
+                dayGroup.appendChild(complement);
+              }
+            });
+
+            eventsList.appendChild(dayGroup);
+          });
+
+          rightColumn.appendChild(eventsList);
+        }
+      }
+
+      picker.addEventListener("change", renderCalendar);
+      renderCalendar();
+    </script>
+  </body>
+</html>

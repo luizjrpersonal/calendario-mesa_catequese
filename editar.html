@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar Calendário Catequético</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>✏️ Editar Calendário Catequético</h1>
+      <p style="color: #6b7280; margin-bottom: 2rem">
+        Personalize os textos e eventos do seu calendário paroquial
+      </p>
+
+      <div id="successAlert" class="alert alert-success" style="display: none">
+        ✅ Alterações salvas com sucesso!
+      </div>
+
+      <!-- SEÇÃO 1: TÍTULOS -->
+      <div class="section">
+        <h2
+          style="
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 1rem;
+          "
+        >
+          📝 Títulos do Calendário
+        </h2>
+
+        <div style="margin-bottom: 1.5rem">
+          <label for="calendarTitle">Título Principal</label>
+          <input
+            type="text"
+            id="calendarTitle"
+            placeholder="Calendário Catequético 2026"
+          />
+          <p class="hint">Este texto aparece no topo do calendário</p>
+        </div>
+
+        <div>
+          <label for="parishName">Nome da Paróquia</label>
+          <input
+            type="text"
+            id="parishName"
+            placeholder="Paróquia SENHOR BOM JESUS DOS AFLITOS"
+          />
+          <p class="hint">Nome completo da sua paróquia</p>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 2: EVENTOS POR MÊS -->
+      <div class="section">
+        <h2
+          style="
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 1rem;
+          "
+        >
+          📅 Eventos Paroquiais por Mês
+        </h2>
+
+        <!-- CARD DE AJUDA -->
+        <div
+          style="
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+          "
+        >
+          <div style="display: flex; align-items: start; gap: 1rem">
+            <div style="font-size: 2rem; flex-shrink: 0">💡</div>
+            <div>
+              <h3
+                style="
+                  margin: 0 0 0.75rem 0;
+                  color: #1e40af;
+                  font-weight: 700;
+                  font-size: 1.1rem;
+                "
+              >
+                Como funciona a hierarquia automática?
+              </h3>
+              <div style="color: #1e40af; line-height: 1.6">
+                <p style="margin: 0 0 0.75rem 0">
+                  <strong>📌 Macroevento:</strong> Aparece em
+                  <strong>NEGRITO e VERMELHO</strong> no calendário<br />
+                  → É o <strong>Título principal</strong> do evento (ex:
+                  "Encontro Anual de Catequistas")
+                </p>
+
+                <p style="margin: 0 0 0.75rem 0">
+                  <strong>⏰ Micro-atividades COM horário:</strong> Aparecem com
+                  <strong>bullet (•)</strong><br />
+                  → Digite o horário (ex:
+                  <code
+                    style="
+                      background: white;
+                      padding: 2px 6px;
+                      border-radius: 3px;
+                    "
+                    >9h</code
+                  >,
+                  <code
+                    style="
+                      background: white;
+                      padding: 2px 6px;
+                      border-radius: 3px;
+                    "
+                    >18h30</code
+                  >) no campo de horário<br />
+                  → A atividade aparece logo após (ex: "Reunião no salão")
+                </p>
+
+                <p style="margin: 0">
+                  <strong>📝 Informações complementares:</strong> Aparecem em
+                  <em>itálico e cinza</em><br />
+                  → Deixe o campo de horário <strong>VAZIO</strong><br />
+                  → Digite a informação (ex: "(Pais/Catequizandos/Cônego)")
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 1rem;
+              padding-top: 1rem;
+              border-top: 1px solid #93c5fd;
+            "
+          >
+            <strong style="color: #1e40af"
+              >✨ Exemplo visual no calendário:</strong
+            >
+            <div
+              style="
+                background: white;
+                border: 1px solid #bfdbfe;
+                border-radius: 6px;
+                padding: 0.75rem;
+                margin-top: 0.5rem;
+                font-size: 0.9rem;
+              "
+            >
+              <div
+                style="
+                  color: #dc2626;
+                  font-weight: 700;
+                  text-transform: uppercase;
+                  font-size: 0.85rem;
+                "
+              >
+                1º ENCONTRO CATEQUISTAS
+              </div>
+              <div style="color: #333; font-size: 0.8rem; margin-top: 2px">
+                <strong>•</strong> 9h - Reunião no salão paroquial
+              </div>
+              <div style="color: #333; font-size: 0.8rem">
+                <strong>•</strong> 10h - Missa com bênção
+              </div>
+              <div
+                style="
+                  color: #666;
+                  font-size: 0.75rem;
+                  font-style: italic;
+                  padding-left: 8px;
+                "
+              >
+                (Obrigatório para todos os catequistas)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="monthsContainer"></div>
+      </div>
+
+      <!-- BOTÕES DE AÇÃO -->
+      <div class="btn-group">
+        <button onclick="saveChanges()" class="btn btn-primary">
+          💾 Salvar Alterações
+        </button>
+        <button onclick="resetToDefaults()" class="btn btn-secondary">
+          🔄 Restaurar Padrão
+        </button>
+        <button
+          onclick="window.location.href = 'calendario.html'"
+          class="btn btn-success"
+        >
+          👁️ Visualizar Calendário
+        </button>
+      </div>
+
+      <div style="margin-top: 2rem; text-align: center">
+        <a href="index.html" style="color: #6b7280; text-decoration: underline">
+          ← Voltar ao início
+        </a>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="dados-padrao.js"></script>
+    <script>
+      // Carregar dados salvos ou usar padrão
+      function loadData() {
+        const saved = localStorage.getItem("calendarioConfig");
+        if (saved) {
+          return JSON.parse(saved);
+        }
+        return { ...defaultData };
+      }
+
+      // Inicializar formulário
+      function initForm() {
+        const data = loadData();
+
+        document.getElementById("calendarTitle").value = data.title;
+        document.getElementById("parishName").value = data.parish;
+
+        const container = document.getElementById("monthsContainer");
+        container.innerHTML = "";
+
+        for (let month = 1; month <= 12; month++) {
+          const monthDiv = document.createElement("div");
+          monthDiv.className = "month-section";
+          monthDiv.id = `month-section-${month}`;
+
+          // Parse eventos do mês - usar formato estruturado se existir
+          let monthEvents;
+          if (data.eventsStructured && data.eventsStructured[month]) {
+            // Usar formato JSON estruturado (mais confiável)
+            monthEvents = data.eventsStructured[month];
+          } else {
+            // Fallback para formato texto
+            monthEvents = parseMonthEvents(data.events[month] || "");
+          }
+
+          monthDiv.innerHTML = `
+            <div class="month-header" onclick="toggleMonth(${month})">
+              <div>
+                <div class="month-title">${monthNames[month]} 2026</div>
+                <div style="font-size: 0.85rem; opacity: 0.9; margin-top: 0.25rem;">
+                  ${monthEvents.length} evento(s)
+                </div>
+              </div>
+              <span class="toggle-icon" id="toggle-${month}">▼</span>
+            </div>
+            <div class="month-content" id="content-${month}">
+              <!-- Campo Tema do Mês -->
+              <div style="margin-bottom: 1.5rem; padding: 1rem; background: #f0f9ff; border: 2px solid #3b82f6; border-radius: 8px;">
+                <label style="display: block; font-weight: 600; color: #1e40af; margin-bottom: 0.5rem;">
+                  📖 Tema do Mês
+                </label>
+                <textarea 
+                  id="theme-${month}"
+                  placeholder="Ex: Quaresma e Campanha da Fraternidade."
+                  style="width: 100%; padding: 0.75rem; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 0.9rem; min-height: 60px; resize: vertical;"
+                >${data.themes && data.themes[month] ? data.themes[month] : monthlyThemes[month] || ""}</textarea>
+                <p style="font-size: 0.75rem; color: #64748b; margin-top: 0.5rem;">
+                  Este texto aparece no campo "Tema do Mês" no calendário impresso
+                </p>
+              </div>
+              
+              <div id="events-${month}">
+                ${
+                  monthEvents.length === 0
+                    ? '<div class="empty-state">Nenhum evento cadastrado</div>'
+                    : ""
+                }
+              </div>
+              <button class="btn-add-event" onclick="addEvent(${month})">
+                ➕ Adicionar Evento
+              </button>
+            </div>
+          `;
+
+          container.appendChild(monthDiv);
+
+          // Renderizar eventos existentes
+          monthEvents.forEach((event, index) => {
+            renderEvent(month, event.date, event.title, event.subEvents, index);
+          });
+        }
+      }
+
+      // Parse eventos do formato texto para array estruturado
+      function parseMonthEvents(text) {
+        if (!text || !text.trim()) return [];
+
+        const events = [];
+        const lines = text.split("\n");
+
+        let currentEvent = null;
+
+        lines.forEach((line) => {
+          line = line.trim();
+          if (!line) return;
+
+          // Detecta linha de macroevento (formato: DATA: Título)
+          if (line.match(/^\d{4}-\d{2}-\d{2}:/)) {
+            // Salvar evento anterior se existir
+            if (currentEvent) {
+              events.push(currentEvent);
+            }
+
+            // Novo evento
+            const colonIndex = line.indexOf(":");
+            const date = line.substring(0, colonIndex).trim();
+            const rest = line.substring(colonIndex + 1).trim();
+
+            // Primeiro item pode estar na mesma linha ou ser o título
+            if (rest.includes("|")) {
+              const parts = rest.split("|");
+              currentEvent = {
+                date: date,
+                title: parts[0].trim(),
+                subEvents: parts
+                  .slice(1)
+                  .map((p) => p.trim())
+                  .filter((p) => p),
+              };
+            } else {
+              currentEvent = {
+                date: date,
+                title: rest,
+                subEvents: [],
+              };
+            }
+          } else if (currentEvent && line.includes("|")) {
+            // Sub-eventos adicionais (formato: horário|atividade ou apenas atividade)
+            const items = line.split("|");
+            items.forEach((item) => {
+              const trimmed = item.trim();
+              if (trimmed) {
+                currentEvent.subEvents.push(trimmed);
+              }
+            });
+          }
+        });
+
+        // Adicionar último evento
+        if (currentEvent) {
+          events.push(currentEvent);
+        }
+
+        return events;
+      }
+
+      // Renderizar um evento estruturado
+      function renderEvent(
+        month,
+        date = "",
+        title = "",
+        subEvents = [],
+        index = null,
+      ) {
+        const container = document.getElementById(`events-${month}`);
+
+        // Remover mensagem de vazio se existir
+        const emptyState = container.querySelector(".empty-state");
+        if (emptyState) emptyState.remove();
+
+        const eventCard = document.createElement("div");
+        eventCard.className = "event-card";
+        const eventId = index !== null ? index : Date.now();
+        eventCard.id = `event-${month}-${eventId}`;
+
+        eventCard.innerHTML = `
+          <div class="event-main-header">
+            <input 
+              type="date" 
+              class="date-input" 
+              value="${date}"
+              min="2026-01-01"
+              max="2026-12-31"
+              placeholder="Data"
+              data-month="${month}"
+              data-id="${eventId}"
+            />
+            <input 
+              type="text" 
+              class="macro-input" 
+              value="${title}"
+              placeholder="Título do Macroevento (ex: Encontro Anual de Catequistas)"
+              data-month="${month}"
+              data-id="${eventId}"
+            />
+            <button 
+              class="btn-remove" 
+              onclick="removeEvent(${month}, '${eventId}')"
+              title="Remover evento completo"
+            >
+              🗑️ Remover
+            </button>
+          </div>
+          
+          <div class="sub-events-container" id="sub-container-${month}-${eventId}">
+            ${subEvents.length === 0 ? '<div class="empty-state" style="padding: 1rem;">Nenhuma atividade adicionada</div>' : ""}
+          </div>
+          
+          <button class="btn-add-sub" onclick="addSubEvent(${month}, '${eventId}')">
+            ➕ Adicionar Horário/Atividade
+          </button>
+        `;
+
+        container.appendChild(eventCard);
+
+        // Renderizar sub-eventos existentes
+        subEvents.forEach((subEvent, subIndex) => {
+          renderSubEvent(month, eventId, subEvent, subIndex);
+        });
+      }
+
+      // Renderizar sub-evento (horário + atividade)
+      function renderSubEvent(
+        month,
+        eventId,
+        subEventData = "",
+        subIndex = null,
+      ) {
+        const container = document.getElementById(
+          `sub-container-${month}-${eventId}`,
+        );
+
+        // Remover mensagem de vazio
+        const emptyState = container.querySelector(".empty-state");
+        if (emptyState) emptyState.remove();
+
+        const subEventDiv = document.createElement("div");
+        subEventDiv.className = "sub-event-item";
+        const subId = subIndex !== null ? subIndex : Date.now();
+        subEventDiv.id = `sub-${month}-${eventId}-${subId}`;
+
+        // Aceitar tanto objeto {time, activity} quanto string (retrocompatibilidade)
+        let time = "";
+        let activity = "";
+
+        if (typeof subEventData === "object" && subEventData !== null) {
+          // Formato JSON estruturado
+          time = subEventData.time || "";
+          activity = subEventData.activity || "";
+        } else {
+          // Formato texto (fallback)
+          const text = subEventData || "";
+          activity = text;
+
+          // Detectar padrões de horário no início (9h, 10h, 18h30, etc)
+          const timeMatch = text.match(/^(\d{1,2}h\d{0,2})\s*[-–—]?\s*/);
+          if (timeMatch) {
+            time = timeMatch[1];
+            activity = text.substring(timeMatch[0].length).trim();
+          }
+        }
+
+        subEventDiv.innerHTML = `
+          <input 
+            type="text" 
+            class="time-input" 
+            value="${time}"
+            placeholder="9h, 10h..."
+          />
+          <textarea 
+            class="activity-input" 
+            placeholder="Descrição da atividade"
+          >${activity}</textarea>
+          <button 
+            class="btn-remove-sub" 
+            onclick="removeSubEvent(${month}, '${eventId}', '${subId}')"
+            title="Remover"
+          >
+            ✕
+          </button>
+        `;
+
+        container.appendChild(subEventDiv);
+      }
+
+      // Adicionar sub-evento
+      function addSubEvent(month, eventId) {
+        renderSubEvent(month, eventId, "");
+
+        // Focus no input de horário
+        setTimeout(() => {
+          const container = document.getElementById(
+            `sub-container-${month}-${eventId}`,
+          );
+          const lastSub = container.lastElementChild;
+          lastSub.querySelector(".time-input").focus();
+        }, 100);
+      }
+
+      // Remover sub-evento
+      function removeSubEvent(month, eventId, subId) {
+        const subEvent = document.getElementById(
+          `sub-${month}-${eventId}-${subId}`,
+        );
+        subEvent.remove();
+
+        // Se não sobrou nenhum sub-evento, mostrar mensagem
+        const container = document.getElementById(
+          `sub-container-${month}-${eventId}`,
+        );
+        if (container.children.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state" style="padding: 1rem;">Nenhuma atividade adicionada</div>';
+        }
+      }
+
+      // Adicionar novo evento
+      function addEvent(month) {
+        // Data padrão: primeiro dia do mês
+        const defaultDate = `2026-${String(month).padStart(2, "0")}-01`;
+        renderEvent(month, defaultDate, "", []);
+
+        // Scroll suave até o novo evento
+        setTimeout(() => {
+          const events = document.getElementById(`events-${month}`);
+          const lastEvent = events.lastElementChild;
+          lastEvent.scrollIntoView({ behavior: "smooth", block: "center" });
+          lastEvent.querySelector(".macro-input").focus();
+        }, 100);
+      }
+
+      // Remover evento
+      function removeEvent(month, eventId) {
+        if (confirm("Deseja realmente remover este evento?")) {
+          const eventCard = document.getElementById(
+            `event-${month}-${eventId}`,
+          );
+          eventCard.remove();
+
+          // Se não sobrou nenhum evento, mostrar mensagem
+          const container = document.getElementById(`events-${month}`);
+          if (container.children.length === 0) {
+            container.innerHTML =
+              '<div class="empty-state">Nenhum evento cadastrado</div>';
+          }
+
+          // Atualizar contador
+          updateEventCount(month);
+        }
+      }
+
+      // Toggle expansão do mês
+      function toggleMonth(month) {
+        const content = document.getElementById(`content-${month}`);
+        const icon = document.getElementById(`toggle-${month}`);
+
+        content.classList.toggle("expanded");
+        icon.classList.toggle("expanded");
+      }
+
+      // Atualizar contador de eventos
+      function updateEventCount(month) {
+        const container = document.getElementById(`events-${month}`);
+        const count = container.querySelectorAll(".event-card").length;
+        const header = document.querySelector(
+          `#month-section-${month} .month-header div div:last-child`,
+        );
+        if (header) {
+          header.textContent = `${count} evento(s)`;
+        }
+      }
+
+      // Salvar alterações
+      function saveChanges() {
+        const data = {
+          title: document.getElementById("calendarTitle").value,
+          parish: document.getElementById("parishName").value,
+          events: {},
+          themes: {},
+          eventsStructured: {}, // Novo formato JSON estruturado
+        };
+
+        // Coletar eventos e temas de cada mês
+        for (let month = 2; month <= 12; month++) {
+          // Salvar tema do mês
+          const themeTextarea = document.getElementById(`theme-${month}`);
+          if (themeTextarea) {
+            data.themes[month] = themeTextarea.value.trim();
+          }
+
+          // Salvar eventos
+          const container = document.getElementById(`events-${month}`);
+          const eventCards = container.querySelectorAll(".event-card");
+          const monthEvents = [];
+          const monthEventsStructured = [];
+
+          eventCards.forEach((card) => {
+            const dateInput = card.querySelector(".date-input");
+            const macroInput = card.querySelector(".macro-input");
+
+            const date = dateInput.value;
+            const title = macroInput.value.trim();
+
+            if (date && title) {
+              // Coletar sub-eventos
+              const subContainer = card.querySelector(".sub-events-container");
+              const subEventItems =
+                subContainer.querySelectorAll(".sub-event-item");
+
+              const subEvents = [];
+              const subEventsStructured = [];
+
+              subEventItems.forEach((subItem) => {
+                const timeInput = subItem.querySelector(".time-input");
+                const activityInput = subItem.querySelector(".activity-input");
+
+                const time = timeInput.value.trim();
+                const activity = activityInput.value.trim();
+
+                if (activity) {
+                  // Formato estruturado (JSON)
+                  subEventsStructured.push({
+                    time: time,
+                    activity: activity,
+                  });
+
+                  // Formato texto (retrocompatibilidade)
+                  if (time) {
+                    subEvents.push(`${time} - ${activity}`);
+                  } else {
+                    subEvents.push(activity);
+                  }
+                }
+              });
+
+              // Salvar formato estruturado
+              monthEventsStructured.push({
+                date: date,
+                title: title,
+                subEvents: subEventsStructured,
+              });
+
+              // Formato texto (retrocompatibilidade)
+              if (subEvents.length > 0) {
+                monthEvents.push(`${date}: ${title}|${subEvents.join("|")}`);
+              } else {
+                monthEvents.push(`${date}: ${title}`);
+              }
+            }
+          });
+
+          data.events[month] = monthEvents.join("\n");
+          data.eventsStructured[month] = monthEventsStructured;
+        }
+
+        localStorage.setItem("calendarioConfig", JSON.stringify(data));
+
+        // Mostrar mensagem de sucesso
+        const alert = document.getElementById("successAlert");
+        alert.style.display = "block";
+        setTimeout(() => {
+          alert.style.display = "none";
+        }, 3000);
+
+        // Scroll para o topo
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Restaurar padrão
+      function resetToDefaults() {
+        if (
+          confirm(
+            "Tem certeza? Isso vai restaurar todos os dados padrão e apagar suas alterações.",
+          )
+        ) {
+          localStorage.removeItem("calendarioConfig");
+          initForm();
+          alert("✅ Dados padrão restaurados!");
+        }
+      }
+
+      // Inicializar ao carregar página
+      initForm();
+    </script>
+  </body>
+</html>

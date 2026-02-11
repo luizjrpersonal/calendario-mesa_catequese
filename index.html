@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendário Catequético - Início</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 3rem;
+        max-width: 500px;
+        width: 90%;
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        margin: 0.75rem 0;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .btn-primary {
+        background: #dc2626;
+        color: white;
+      }
+      .btn-primary:hover {
+        background: #b91c1c;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+      }
+      .btn-secondary {
+        background: #6366f1;
+        color: white;
+      }
+      .btn-secondary:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+      }
+      h1 {
+        color: #1f2937;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        text-align: center;
+      }
+      p {
+        color: #6b7280;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .icon {
+        display: inline-block;
+        margin-right: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>📅 Calendário Catequético</h1>
+      <p>Sistema de gestão paroquial 2026</p>
+
+      <a href="calendario.html" class="btn btn-primary">
+        <span class="icon">👁️</span>
+        Visualizar Calendário
+      </a>
+
+      <a href="editar.html" class="btn btn-secondary">
+        <span class="icon">✏️</span>
+        Editar Configurações
+      </a>
+
+      <div
+        style="
+          margin-top: 2rem;
+          text-align: center;
+          font-size: 0.85rem;
+          color: #9ca3af;
+        "
+      >
+        <p style="margin-bottom: 0.5rem">
+          ✨ Personalize título, subtítulo e eventos
+        </p>
+        <p style="margin: 0">🖨️ Imprima mensalmente em formato A4</p>
+      </div>
+    </div>
+  </body>
+</html>
